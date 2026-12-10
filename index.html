@@ -374,14 +374,44 @@
       background: rgba(15, 15, 13, 0.52);
     }
 
-    #steam-canvas {
+    .food-steam {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
       z-index: 1;
+      overflow: hidden;
       pointer-events: none;
-      opacity: 0.75;
+    }
+
+    .food-steam span {
+      position: absolute;
+      left: var(--steam-x);
+      bottom: var(--steam-base, 22%);
+      width: clamp(34px, 6vw, 100px);
+      height: clamp(82px, 15vw, 225px);
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(255, 249, 232, 0.62) 0%, rgba(255, 249, 232, 0.20) 48%, transparent 72%);
+      filter: blur(10px);
+      animation: foodSteamRise var(--steam-duration) linear var(--steam-delay) infinite;
+    }
+
+    .food-steam span:nth-child(1) { --steam-x: 33%; --steam-duration: 5s; --steam-delay: -1s; --steam-drift: 28px; }
+    .food-steam span:nth-child(2) { --steam-x: 42%; --steam-duration: 6s; --steam-delay: -4s; --steam-drift: -36px; }
+    .food-steam span:nth-child(3) { --steam-x: 49%; --steam-duration: 5.6s; --steam-delay: -2.2s; --steam-drift: 34px; }
+    .food-steam span:nth-child(4) { --steam-x: 57%; --steam-duration: 6.3s; --steam-delay: -5.4s; --steam-drift: -28px; }
+    .food-steam span:nth-child(5) { --steam-x: 64%; --steam-duration: 5.2s; --steam-delay: -3s; --steam-drift: 42px; }
+
+    .hero-steam { --steam-base: 20%; opacity: 0.78; }
+    .ba-before .food-steam { opacity: 0.62; }
+
+    @keyframes foodSteamRise {
+      0% { opacity: 0; transform: translate(-50%, 25%) scale(0.46) rotate(-8deg); }
+      22% { opacity: 0.72; }
+      65% { opacity: 0.42; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--steam-drift)), -140%) scale(1.48) rotate(23deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .food-steam { display: none; }
     }
 
     .hero-grid {
@@ -1739,9 +1769,9 @@
          ========================================= -->
     <section class="sec-hero" id="hero">
       <div class="hero-bg">
-        <img src="images/01_hero_pan_seared.jpg" alt="노릇하게 구워낸 비비고 왕교자" />
+        <img src="images/hero-skillet.webp" alt="노릇하게 구워낸 비비고 왕교자" />
       </div>
-      <canvas id="steam-canvas"></canvas>
+      <div class="food-steam hero-steam" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 
       <div class="inner-1500">
         <div class="hero-grid">
@@ -1867,9 +1897,11 @@
         <div class="ba-stage reveal" id="ba-stage" role="slider" aria-label="군만두와 찐만두 비교 슬라이더" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
           <div class="ba-layer ba-before">
             <img src="images/01_hero_pan_seared.jpg" alt="노릇하게 구워진 바삭한 군만두" />
+            <div class="food-steam" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
           </div>
           <div class="ba-layer ba-after" id="ba-after">
             <img src="images/07_steamed_bamboo.jpg" alt="대나무 찜기에서 김이 오르는 촉촉한 찐만두" />
+            <div class="food-steam" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
           </div>
           <div class="ba-label ba-label-left">바삭한 군만두 · PAN-SEARED</div>
           <div class="ba-label ba-label-right">촉촉한 찐만두 · STEAMED</div>
@@ -1906,7 +1938,7 @@
             <div class="flip-inner">
               <div class="flip-face flip-front">
                 <div class="flip-num num">01</div>
-                <img class="flip-photo" src="images/03_anatomy_cross_section.jpg" alt="육즙이 가득한 왕교자 단면" loading="lazy" />
+                <img class="flip-photo" src="images/craft-juicy.webp" alt="육즙이 가득한 왕교자 단면" loading="lazy" />
                 <div>
                   <h3 class="flip-title">베어 무는 순간<br />터져 나오는 육즙</h3>
                   <p class="flip-sub">앞니가 만두피를 가르는 순간, 뜨겁고 진한 고기 육즙이 입안을 채웁니다.</p>
@@ -1928,7 +1960,7 @@
             <div class="flip-inner">
               <div class="flip-face flip-front">
                 <div class="flip-num num">02</div>
-                <img class="flip-photo" src="images/07_steamed_bamboo.jpg" alt="대나무 찜기에 담긴 찐만두" loading="lazy" />
+                <img class="flip-photo" src="images/craft-wrapper.webp" alt="젓가락으로 들어 올린 촉촉한 찐만두" loading="lazy" />
                 <div>
                   <h3 class="flip-title">구우면 바삭,<br />찌면 말랑한 피</h3>
                   <p class="flip-sub">두껍고 퍽퍽한 피는 이제 그만. 얇지만 젓가락으로 들어도 쉽게 터지지 않습니다.</p>
@@ -1950,7 +1982,7 @@
             <div class="flip-inner">
               <div class="flip-face flip-front">
                 <div class="flip-num num">03</div>
-                <img class="flip-photo" src="images/04_original_wanggyoza.jpg" alt="팬에 노릇하게 구운 왕교자" loading="lazy" />
+                <img class="flip-photo" src="images/craft-size.webp" alt="젓가락으로 들어 올린 큼직한 군만두" loading="lazy" />
                 <div>
                   <h3 class="flip-title">한 알만 먹어도<br />꽉 차는 만족감</h3>
                   <p class="flip-sub">조선 후기 궁중 '미만두'에서 영감을 얻은 넉넉한 물결 모양에 속을 아낌없이 채웠습니다.</p>
@@ -1972,7 +2004,7 @@
             <div class="flip-inner">
               <div class="flip-face flip-front">
                 <div class="flip-num num">04</div>
-                <img class="flip-photo" src="images/02_intro_fresh_ingredients.jpg" alt="왕교자와 신선한 채소 재료" loading="lazy" />
+                <img class="flip-photo" src="images/craft-vegetables.webp" alt="왕교자와 신선한 채소 재료" loading="lazy" />
                 <div>
                   <h3 class="flip-title">방금 빚은 듯<br />살아 있는 채소 향</h3>
                   <p class="flip-sub">냉동 만두라는 사실을 잊게 만드는 싱그러운 부추와 아삭한 양배추의 식감.</p>
@@ -2026,7 +2058,7 @@
           </article>
 
           <article class="film-card">
-            <img src="images/07_steamed_bamboo.jpg" alt="김이 모락모락 오르는 대나무 찜기 찐만두" />
+            <img src="images/gallery-steamer.webp" alt="김이 모락모락 오르는 대나무 찜기 찐만두" />
             <div class="film-body">
               <div class="film-scene num">SCENE 02 · BAMBOO STEAMED</div>
               <h3 class="film-title">김이 모락모락, 투명한 찐만두</h3>
@@ -2083,7 +2115,7 @@
 
         <div class="lineup-stage reveal" id="lineup-stage">
           <div class="lineup-photo-wrap">
-            <img id="lineup-img" src="images/04_original_wanggyoza.jpg" alt="비비고 왕교자 오리지널" />
+            <img id="lineup-img" src="images/lineup-original.webp" alt="비비고 왕교자 오리지널" />
           </div>
           <div class="lineup-info">
             <div class="lineup-index num" id="lineup-index">01 / 03 · ORIGINAL</div>
@@ -2204,7 +2236,7 @@
                   <p><strong>재료</strong> 진간장 1큰술, 식초 1작은술, 물 1작은술</p>
                   <p><strong>만드는 법</strong> 작은 종지에 재료를 넣고 골고루 섞어요.</p>
                 </div>
-                <img class="sauce-photo" src="images/04_original_wanggyoza.jpg" alt="초간장을 곁들인 군만두" loading="lazy" style="object-position: right top;" />
+                <img class="sauce-photo" src="images/sauce-classic.webp" alt="작은 도자기 종지에 담긴 클래식 초간장" loading="lazy" />
               </article>
               <article class="sauce-recipe" id="sauce-sesame">
                 <div>
@@ -2213,7 +2245,7 @@
                   <p><strong>재료</strong> 진간장 1큰술, 물 1작은술, 참기름 ½작은술, 통깨 ½작은술</p>
                   <p><strong>만드는 법</strong> 간장과 물에 참기름을 섞고, 통깨를 살짝 으깨 넣어요.</p>
                 </div>
-                <img class="sauce-photo" src="images/05_kimchi_wanggyoza.jpg" alt="소스 종지를 곁들인 김치 왕교자" loading="lazy" style="object-position: right center;" />
+                <img class="sauce-photo" src="images/sauce-sesame.webp" alt="통깨가 떠 있는 참깨 간장 종지" loading="lazy" />
               </article>
               <article class="sauce-recipe" id="sauce-lemon">
                 <div>
@@ -2222,7 +2254,7 @@
                   <p><strong>재료</strong> 진간장 1큰술, 레몬즙 1작은술, 물 1작은술</p>
                   <p><strong>만드는 법</strong> 간장과 물을 섞은 뒤 레몬즙을 넣고 저어요.</p>
                 </div>
-                <img class="sauce-photo" src="images/06_shrimp_wanggyoza.jpg" alt="소스와 함께 차린 새우 왕교자" loading="lazy" style="object-position: center top;" />
+                <img class="sauce-photo" src="images/sauce-lemon.webp" alt="레몬 조각과 함께 놓인 레몬 간장 종지" loading="lazy" />
               </article>
             </div>
           </div>
@@ -2239,14 +2271,14 @@
                 </div>
               </article>
               <article class="moment-card">
-                <img src="images/08_manduguk_broth.jpg" alt="뜨끈한 사골 만둣국" />
+                <img src="images/moment-soup.webp" alt="뜨끈한 사골 만둣국" />
                 <div class="moment-caption">
                   <strong>주말 점심, 속 든든한 만둣국</strong>
                   <span>끓는 육수에 넣으면 깊은 한 그릇 완성.</span>
                 </div>
               </article>
               <article class="moment-card">
-                <img src="images/06_shrimp_wanggyoza.jpg" alt="새우 왕교자 단면" />
+                <img src="images/moment-shrimp.webp" alt="새우 왕교자 단면" />
                 <div class="moment-caption">
                   <strong>가볍게 즐기는 특별한 한 입</strong>
                   <span>탱글한 새우가 씹히는 깔끔한 별미.</span>
@@ -2448,55 +2480,7 @@
       }, { threshold: 0.12 });
       revealEls.forEach((el) => revealObserver.observe(el));
 
-      /* 2. Hero Live Steam Canvas + 3D Mouse-Tilt Card */
-      const steamCanvas = document.getElementById('steam-canvas');
-      const sCtx = steamCanvas.getContext('2d');
-      let steamParticles = [];
-
-      function resizeSteam() {
-        const rect = steamCanvas.parentElement.getBoundingClientRect();
-        steamCanvas.width = Math.max(1, Math.floor(rect.width));
-        steamCanvas.height = Math.max(1, Math.floor(rect.height));
-      }
-
-      function initSteam() {
-        resizeSteam();
-        steamParticles = Array.from({ length: 26 }, () => ({
-          x: Math.random() * steamCanvas.width,
-          y: steamCanvas.height * (0.45 + Math.random() * 0.65),
-          r: 26 + Math.random() * 64,
-          vy: 0.35 + Math.random() * 0.55,
-          vx: (Math.random() - 0.5) * 0.25,
-          alpha: 0.025 + Math.random() * 0.055,
-          phase: Math.random() * Math.PI * 2
-        }));
-      }
-
-      function drawSteam() {
-        sCtx.clearRect(0, 0, steamCanvas.width, steamCanvas.height);
-        for (const p of steamParticles) {
-          p.y -= p.vy;
-          p.phase += 0.012;
-          p.x += p.vx + Math.sin(p.phase) * 0.35;
-          if (p.y + p.r < 0) {
-            p.y = steamCanvas.height + p.r;
-            p.x = Math.random() * steamCanvas.width;
-          }
-          const grad = sCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-          grad.addColorStop(0, `rgba(250, 245, 235, ${p.alpha})`);
-          grad.addColorStop(1, 'rgba(250, 245, 235, 0)');
-          sCtx.fillStyle = grad;
-          sCtx.beginPath();
-          sCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          sCtx.fill();
-        }
-        requestAnimationFrame(drawSteam);
-      }
-
-      window.addEventListener('resize', resizeSteam);
-      initSteam();
-      requestAnimationFrame(drawSteam);
-
+      /* 2. Hero 3D Mouse-Tilt Card */
       const tiltCard = document.getElementById('hero-tilt-card');
       if (tiltCard) {
         tiltCard.addEventListener('pointermove', (e) => {
@@ -2670,7 +2654,7 @@
           story: '큼직하게 썬 돼지고기와 5가지 신선한 채소가 어우러져 한 입 베어 물면 고소한 육즙이 입안 가득 차오릅니다. 노릇하게 구워도, 촉촉하게 쪄도, 국물에 끓여도 실패 없는 대한민국 대표 만두입니다.',
           cook: '프라이팬 노릇한 군만두',
           pair: '시원한 라거 맥주 · 클래식 초간장',
-          img: 'images/04_original_wanggyoza.jpg',
+          img: 'images/lineup-original.webp',
           sauce: 'classic'
         },
         {
@@ -2680,7 +2664,7 @@
           story: '잘 익은 김치와 아삭한 무, 담백한 돼지고기를 큼직하게 채워 넣어 씹을수록 개운한 감칠맛이 살아납니다. 찜기에 찌면 속이 은은하게 비치며 매콤한 향이 입맛을 돋웁니다.',
           cook: '대나무 찜기 촉촉한 찐만두',
           pair: '따끈한 보리차 · 참깨 간장',
-          img: 'images/05_kimchi_wanggyoza.jpg',
+          img: 'images/lineup-kimchi.webp',
           sauce: 'sesame'
         },
         {
@@ -2690,7 +2674,7 @@
           story: '통통한 새우의 탱글한 식감과 바다의 깊은 풍미에 신선한 부추와 채소가 조화롭게 어우러집니다. 에어프라이어에 바삭하게 구워내면 겉은 가볍고 속은 촉촉한 프리미엄 만두가 완성됩니다.',
           cook: '에어프라이어 겉바속촉 구이',
           pair: '탄산수 레몬 · 레몬 간장',
-          img: 'images/06_shrimp_wanggyoza.jpg',
+          img: 'images/lineup-shrimp.webp',
           sauce: 'lemon'
         }
       ];
