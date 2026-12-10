@@ -138,6 +138,12 @@
       flex-shrink: 0;
     }
 
+    .brand-logo {
+      display: block;
+      width: auto;
+      height: 54px;
+    }
+
     .brand-sub {
       font-size: 13px;
       font-weight: 600;
@@ -1270,87 +1276,44 @@
       align-items: start;
     }
 
-    .mixer-card {
-      background: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: clamp(26px, 3.5vw, 40px);
-      box-shadow: 0 22px 54px rgba(25, 25, 23, 0.08);
-      border: 1px solid rgba(25, 25, 23, 0.08);
+    .sauce-recipes {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
     }
 
-    .sauce-bowl-stage {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      padding: 20px;
+    .sauce-recipe {
+      padding: 22px 24px;
       border-radius: var(--radius-md);
-      background: var(--ivory);
-      margin: 24px 0;
-      flex-wrap: wrap;
+      border: 1px solid rgba(25, 25, 23, 0.10);
+      background: #fff;
+      scroll-margin-top: 100px;
     }
 
-    .sauce-svg-wrap {
-      width: 112px;
-      height: 112px;
-      flex-shrink: 0;
+    .sauce-recipe:target {
+      border-color: var(--green-brand);
+      box-shadow: 0 0 0 2px rgba(46, 107, 48, 0.18);
     }
 
-    .sauce-result-title {
-      font-family: var(--font-title);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--ink-dark);
+    .sauce-recipe .kicker {
       margin-bottom: 6px;
     }
 
-    .sauce-result-desc {
-      font-size: 14px;
+    .sauce-recipe h3 {
+      font-family: var(--font-title);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .sauce-recipe p {
       color: var(--ink-muted);
+      font-size: 15px;
       line-height: 1.65;
     }
 
-    .sauce-presets {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .sauce-preset-btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      background: var(--ivory-warm);
-      color: var(--ink-dark);
-      transition: all 0.2s ease;
-    }
-
-    .sauce-preset-btn:hover,
-    .sauce-preset-btn.active {
-      background: var(--green-deep);
-      color: var(--ivory);
-    }
-
-    .slider-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .slider-row label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .slider-row input[type="range"] {
-      width: 100%;
-      accent-color: var(--green-brand);
-      height: 6px;
-      cursor: pointer;
+    .sauce-recipe p + p {
+      margin-top: 5px;
     }
 
     .moments-collage {
@@ -1673,10 +1636,7 @@
   <header class="top-nav" id="top-nav">
     <div class="nav-inner">
       <a href="#hero" class="brand-link" aria-label="bibigo 왕교자 홈">
-        <svg width="104" height="32" viewBox="0 0 130 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="1" y="1" width="128" height="38" rx="19" fill="#1E4620" stroke="#5DA656" stroke-width="1.5"/>
-          <path fill="#FAF7F0" d="M40.441 26.294Q39.663 26.294 38.865 25.895Q38.068 25.496 37.374 24.719H37.27L36.975 26H34.056V9.221H37.794V13.253L37.69 15.038Q38.361 14.429 39.159 14.093Q39.957 13.757 40.776 13.757Q42.204 13.757 43.255 14.502Q44.305 15.248 44.882 16.613Q45.459 17.978 45.459 19.805Q45.459 21.863 44.735 23.322Q44.011 24.782 42.866 25.538Q41.721 26.294 40.441 26.294ZM39.559 23.228Q40.126 23.228 40.598 22.892Q41.07 22.556 41.343 21.821Q41.617 21.086 41.617 19.889Q41.617 18.839 41.407 18.157Q41.197 17.474 40.776 17.138Q40.356 16.802 39.684 16.802Q39.16 16.802 38.719 17.044Q38.278 17.285 37.794 17.81V22.535Q38.215 22.934 38.677 23.081Q39.139 23.228 39.559 23.228ZM47.455 26V14.051H51.193V26ZM49.324 12.392Q48.379 12.392 47.812 11.867Q47.245 11.342 47.245 10.46Q47.245 9.599 47.812 9.074Q48.379 8.549 49.324 8.549Q50.248 8.549 50.825 9.074Q51.403 9.599 51.403 10.46Q51.403 11.342 50.825 11.867Q50.248 12.392 49.324 12.392ZM60.16 26.294Q59.383 26.294 58.585 25.895Q57.787 25.496 57.093 24.719H56.989L56.694 26H53.776V9.221H57.514V13.253L57.409 15.038Q58.081 14.429 58.879 14.093Q59.677 13.757 60.495 13.757Q61.924 13.757 62.974 14.502Q64.023 15.248 64.601 16.613Q65.178 17.978 65.178 19.805Q65.178 21.863 64.454 23.322Q63.73 24.782 62.585 25.538Q61.441 26.294 60.16 26.294ZM59.278 23.228Q59.845 23.228 60.317 22.892Q60.79 22.556 61.062 21.821Q61.336 21.086 61.336 19.889Q61.336 18.839 61.126 18.157Q60.916 17.474 60.495 17.138Q60.075 16.802 59.404 16.802Q58.879 16.802 58.438 17.044Q57.996 17.285 57.514 17.81V22.535Q57.934 22.934 58.395 23.081Q58.858 23.228 59.278 23.228ZM67.174 26V14.051H70.912V26ZM69.043 12.392Q68.097 12.392 67.531 11.867Q66.964 11.342 66.964 10.46Q66.964 9.599 67.531 9.074Q68.097 8.549 69.043 8.549Q69.967 8.549 70.544 9.074Q71.121 9.599 71.121 10.46Q71.121 11.342 70.544 11.867Q69.967 12.392 69.043 12.392ZM77.779 31.019Q76.413 31.019 75.269 30.715Q74.124 30.41 73.453 29.748Q72.781 29.087 72.781 28.016Q72.781 27.281 73.201 26.682Q73.621 26.084 74.46 25.664V25.559Q73.999 25.244 73.684 24.751Q73.368 24.257 73.368 23.501Q73.368 22.871 73.746 22.273Q74.124 21.674 74.713 21.275V21.191Q74.061 20.75 73.568 19.941Q73.075 19.133 73.075 18.083Q73.075 16.634 73.788 15.668Q74.502 14.702 75.647 14.229Q76.791 13.757 78.073 13.757Q78.597 13.757 79.081 13.831Q79.564 13.904 79.963 14.051H84.352V16.76H82.525Q82.651 17.012 82.745 17.401Q82.84 17.789 82.84 18.209Q82.84 19.595 82.199 20.487Q81.559 21.38 80.477 21.8Q79.395 22.22 78.073 22.22Q77.779 22.22 77.422 22.167Q77.065 22.115 76.666 22.01Q76.477 22.199 76.382 22.367Q76.288 22.535 76.288 22.85Q76.288 23.249 76.686 23.448Q77.085 23.648 78.052 23.648H79.942Q82.147 23.648 83.354 24.373Q84.561 25.097 84.561 26.714Q84.561 27.974 83.732 28.94Q82.903 29.906 81.38 30.462Q79.858 31.019 77.779 31.019ZM78.073 19.973Q78.514 19.973 78.86 19.763Q79.207 19.553 79.406 19.133Q79.606 18.713 79.606 18.083Q79.606 17.474 79.406 17.075Q79.207 16.676 78.86 16.466Q78.514 16.256 78.073 16.256Q77.653 16.256 77.306 16.466Q76.96 16.676 76.76 17.075Q76.561 17.474 76.561 18.083Q76.561 18.713 76.76 19.133Q76.96 19.553 77.306 19.763Q77.653 19.973 78.073 19.973ZM78.367 28.688Q79.144 28.688 79.721 28.509Q80.299 28.331 80.635 28.037Q80.971 27.743 80.971 27.365Q80.971 26.819 80.519 26.662Q80.067 26.504 79.228 26.504H78.094Q77.442 26.504 77.064 26.473Q76.686 26.441 76.392 26.357Q76.12 26.609 75.983 26.872Q75.847 27.134 75.847 27.428Q75.847 28.058 76.54 28.373Q77.233 28.688 78.367 28.688ZM91.198 26.294Q89.686 26.294 88.341 25.549Q86.998 24.803 86.168 23.396Q85.339 21.989 85.339 20.015Q85.339 18.041 86.168 16.645Q86.998 15.248 88.341 14.502Q89.686 13.757 91.198 13.757Q92.332 13.757 93.382 14.177Q94.431 14.597 95.251 15.405Q96.07 16.214 96.553 17.369Q97.036 18.524 97.036 20.015Q97.036 21.989 96.206 23.396Q95.377 24.803 94.043 25.549Q92.71 26.294 91.198 26.294ZM91.198 23.27Q91.891 23.27 92.342 22.871Q92.794 22.472 93.004 21.737Q93.214 21.002 93.214 20.015Q93.214 19.028 93.004 18.303Q92.794 17.579 92.342 17.18Q91.891 16.781 91.198 16.781Q90.505 16.781 90.053 17.18Q89.602 17.579 89.381 18.303Q89.161 19.028 89.161 20.015Q89.161 21.002 89.381 21.737Q89.602 22.472 90.053 22.871Q90.505 23.27 91.198 23.27Z"/>
-        </svg>
+        <img class="brand-logo" src="logos/bibigo-official.svg" alt="" width="159" height="117" />
         <span class="brand-sub">왕교자</span>
       </a>
 
@@ -1687,7 +1647,7 @@
         <li><a href="#filmstrip">먹는 순간</a></li>
         <li><a href="#lineup">대표 3종</a></li>
         <li><a href="#recommend">상황별 추천</a></li>
-        <li><a href="#sauce-moments">찍먹 소스</a></li>
+        <li><a href="#sauce-moments">소스 추천</a></li>
         <li><a href="#guide-faq">구매·FAQ</a></li>
       </ul>
 
@@ -1711,7 +1671,7 @@
     <a href="#filmstrip">먹는 순간</a>
     <a href="#lineup">대표 3종 라인업</a>
     <a href="#recommend">취향·상황별 추천</a>
-    <a href="#sauce-moments">찍먹 소스 배합기</a>
+    <a href="#sauce-moments">소스 추천</a>
     <a href="#guide-faq">구매 안내 &amp; FAQ</a>
   </nav>
 
@@ -1724,7 +1684,7 @@
     <a href="#filmstrip" class="chapter-dot" data-target="filmstrip" data-label="먹는 순간"></a>
     <a href="#lineup" class="chapter-dot" data-target="lineup" data-label="대표 3종"></a>
     <a href="#recommend" class="chapter-dot" data-target="recommend" data-label="상황별 추천"></a>
-    <a href="#sauce-moments" class="chapter-dot" data-target="sauce-moments" data-label="찍먹 소스"></a>
+    <a href="#sauce-moments" class="chapter-dot" data-target="sauce-moments" data-label="소스 추천"></a>
     <a href="#guide-faq" class="chapter-dot" data-target="guide-faq" data-label="구매·FAQ"></a>
     <a href="#finale" class="chapter-dot" data-target="finale" data-label="오늘의 한 입"></a>
   </aside>
@@ -2095,7 +2055,7 @@
               </div>
             </div>
             <div class="lineup-actions">
-              <a href="#sauce-moments" class="btn-dark" id="lineup-sauce-cta">어울리는 찍먹 소스 맞추기 →</a>
+              <a href="#sauce-classic" class="btn-dark" id="lineup-sauce-cta">어울리는 소스 추천 보기 →</a>
               <div class="lineup-arrows">
                 <button type="button" class="circle-btn-dark" id="lineup-prev" aria-label="이전 제품">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
@@ -2125,7 +2085,7 @@
           </div>
 
           <div class="recommend-cards reveal">
-            <button type="button" class="rec-card" data-product="0" data-sauce="classic">
+            <button type="button" class="rec-card" data-product="0">
               <div class="rec-num num">01</div>
               <div>
                 <h3 class="rec-mood">퇴근 후 시원한 맥주와<br />바삭한 야식이 당길 때</h3>
@@ -2137,7 +2097,7 @@
               </div>
             </button>
 
-            <button type="button" class="rec-card" data-product="1" data-sauce="spicy">
+            <button type="button" class="rec-card" data-product="1">
               <div class="rec-num num">02</div>
               <div>
                 <h3 class="rec-mood">느끼함 없이 칼칼하게<br />입맛을 돋우고 싶을 때</h3>
@@ -2149,7 +2109,7 @@
               </div>
             </button>
 
-            <button type="button" class="rec-card" data-product="2" data-sauce="tangy">
+            <button type="button" class="rec-card" data-product="2">
               <div class="rec-num num">03</div>
               <div>
                 <h3 class="rec-mood">주말 브런치나 손님상에<br />특별한 별미를 올릴 때</h3>
@@ -2161,7 +2121,7 @@
               </div>
             </button>
 
-            <button type="button" class="rec-card" data-product="0" data-sauce="classic">
+            <button type="button" class="rec-card" data-product="0">
               <div class="rec-num num">04</div>
               <div>
                 <h3 class="rec-mood">비 오는 날, 뜨끈한<br />만둣국 한 그릇이 그리울 때</h3>
@@ -2183,55 +2143,28 @@
     <section class="sec-sauce-moments" id="sauce-moments">
       <div class="inner-1500">
         <div class="sauce-grid">
-          <div class="mixer-card reveal">
-            <span class="kicker kicker-dark">DIPPING SAUCE MIXER</span>
-            <h2 class="sec-title" style="font-size: clamp(26px, 2.8vw, 38px);">나만의 만두 찍먹 소스 만들기</h2>
-            <p class="sec-lead sec-lead-dark" style="margin-top: 10px; font-size: 15px;">
-              비율을 조절해보세요. 종지 속 소스의 색감과 딱 어울리는 왕교자 조합이 실시간으로 바뀝니다.
-            </p>
-
-            <div class="sauce-bowl-stage">
-              <div class="sauce-svg-wrap">
-                <svg viewBox="0 0 120 120" width="112" height="112" aria-label="실시간 만두 소스 종지">
-                  <circle cx="60" cy="60" r="56" fill="#2A2825" />
-                  <circle cx="60" cy="60" r="48" fill="#3B3833" />
-                  <circle id="sauce-liquid" cx="60" cy="60" r="42" fill="#3A1D0E" />
-                  <ellipse cx="48" cy="46" rx="14" ry="7" fill="rgba(255,255,255,0.16)" transform="rotate(-24 48 46)" />
-                  <g id="sauce-chili-flakes" opacity="0.5"></g>
-                  <g id="sauce-sesame" opacity="0.5"></g>
-                </svg>
-              </div>
-              <div>
-                <h3 class="sauce-result-title" id="sauce-result-title">황금 비율 클래식 초간장</h3>
-                <p class="sauce-result-desc" id="sauce-result-desc">
-                  간장의 깊은 감칠맛과 식초의 산뜻함이 균형을 이뤄, 바삭한 오리지널 군만두의 육즙을 가장 깔끔하게 살려줍니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="sauce-presets">
-              <button type="button" class="sauce-preset-btn active" data-preset="classic">황금 클래식</button>
-              <button type="button" class="sauce-preset-btn" data-preset="spicy">매콤 야식파</button>
-              <button type="button" class="sauce-preset-btn" data-preset="tangy">상큼 찐만두파</button>
-            </div>
-
-            <div class="slider-list">
-              <div class="slider-row">
-                <label for="s-soy"><span>진간장</span><span class="num" id="v-soy">2 스푼</span></label>
-                <input type="range" id="s-soy" min="1" max="5" step="1" value="2" />
-              </div>
-              <div class="slider-row">
-                <label for="s-vinegar"><span>식초</span><span class="num" id="v-vinegar">1 스푼</span></label>
-                <input type="range" id="s-vinegar" min="0" max="4" step="1" value="1" />
-              </div>
-              <div class="slider-row">
-                <label for="s-chili"><span>고춧가루</span><span class="num" id="v-chili">1 꼬집</span></label>
-                <input type="range" id="s-chili" min="0" max="4" step="1" value="1" />
-              </div>
-              <div class="slider-row">
-                <label for="s-sesame"><span>참기름 · 다진마늘</span><span class="num" id="v-sesame">1 방울</span></label>
-                <input type="range" id="s-sesame" min="0" max="4" step="1" value="1" />
-              </div>
+          <div class="reveal">
+            <span class="kicker kicker-dark">SAUCE PAIRINGS</span>
+            <h2 class="sec-title" style="font-size: clamp(26px, 2.8vw, 38px);">왕교자에 어울리는 소스 추천</h2>
+            <div class="sauce-recipes">
+              <article class="sauce-recipe" id="sauce-classic">
+                <span class="kicker kicker-dark">왕교자 오리지널</span>
+                <h3>클래식 초간장</h3>
+                <p><strong>재료</strong> 진간장 1큰술, 식초 1작은술, 물 1작은술</p>
+                <p><strong>만드는 법</strong> 작은 종지에 재료를 넣고 골고루 섞어요.</p>
+              </article>
+              <article class="sauce-recipe" id="sauce-sesame">
+                <span class="kicker kicker-dark">김치 왕교자</span>
+                <h3>고소한 참깨 간장</h3>
+                <p><strong>재료</strong> 진간장 1큰술, 물 1작은술, 참기름 ½작은술, 통깨 ½작은술</p>
+                <p><strong>만드는 법</strong> 간장과 물에 참기름을 섞고, 통깨를 살짝 으깨 넣어요.</p>
+              </article>
+              <article class="sauce-recipe" id="sauce-lemon">
+                <span class="kicker kicker-dark">새우 왕교자</span>
+                <h3>상큼한 레몬 간장</h3>
+                <p><strong>재료</strong> 진간장 1큰술, 레몬즙 1작은술, 물 1작은술</p>
+                <p><strong>만드는 법</strong> 간장과 물을 섞은 뒤 레몬즙을 넣고 저어요.</p>
+              </article>
             </div>
           </div>
 
@@ -2650,9 +2583,9 @@
           hook: '"아삭하고 칼칼하게, 느끼함 없이 끝까지 당기는 맛"',
           story: '잘 익은 김치와 아삭한 무, 담백한 돼지고기를 큼직하게 채워 넣어 씹을수록 개운한 감칠맛이 살아납니다. 찜기에 찌면 속이 은은하게 비치며 매콤한 향이 입맛을 돋웁니다.',
           cook: '대나무 찜기 촉촉한 찐만두',
-          pair: '따끈한 보리차 · 고춧가루 톡 간장',
+          pair: '따끈한 보리차 · 참깨 간장',
           img: 'images/05_kimchi_wanggyoza.jpg',
-          sauce: 'spicy'
+          sauce: 'sesame'
         },
         {
           index: '03 / 03 · SHRIMP',
@@ -2660,9 +2593,9 @@
           hook: '"한 입 깨물면 탱글한 새우살이 톡 터지는 별미"',
           story: '통통한 새우의 탱글한 식감과 바다의 깊은 풍미에 신선한 부추와 채소가 조화롭게 어우러집니다. 에어프라이어에 바삭하게 구워내면 겉은 가볍고 속은 촉촉한 프리미엄 만두가 완성됩니다.',
           cook: '에어프라이어 겉바속촉 구이',
-          pair: '탄산수 레몬 · 상큼한 초간장',
+          pair: '탄산수 레몬 · 레몬 간장',
           img: 'images/06_shrimp_wanggyoza.jpg',
-          sauce: 'tangy'
+          sauce: 'lemon'
         }
       ];
 
@@ -2692,6 +2625,7 @@
         lineupStory.textContent = item.story;
         lineupCook.textContent = item.cook;
         lineupPair.textContent = item.pair;
+        document.getElementById('lineup-sauce-cta').href = `#sauce-${item.sauce}`;
         lineupTabs.forEach((tab, i) => {
           const active = i === activeLineup;
           tab.classList.toggle('active', active);
@@ -2715,114 +2649,11 @@
       document.querySelectorAll('.rec-card').forEach((card) => {
         card.addEventListener('click', () => {
           const prodIdx = Number(card.dataset.product);
-          const sauceKey = card.dataset.sauce;
           renderLineup(prodIdx, true);
-          if (sauceKey) applySaucePreset(sauceKey);
           document.getElementById('lineup').scrollIntoView({ behavior: 'smooth', block: 'center' });
           showToast(`${lineupData[prodIdx].name} 추천 구간으로 이동했습니다.`);
         });
       });
-
-      /* 9. Interactive Dipping Sauce Mixer */
-      const sSoy = document.getElementById('s-soy');
-      const sVinegar = document.getElementById('s-vinegar');
-      const sChili = document.getElementById('s-chili');
-      const sSesame = document.getElementById('s-sesame');
-
-      const vSoy = document.getElementById('v-soy');
-      const vVinegar = document.getElementById('v-vinegar');
-      const vChili = document.getElementById('v-chili');
-      const vSesame = document.getElementById('v-sesame');
-
-      const sauceLiquid = document.getElementById('sauce-liquid');
-      const chiliGroup = document.getElementById('sauce-chili-flakes');
-      const sesameGroup = document.getElementById('sauce-sesame');
-      const sauceTitle = document.getElementById('sauce-result-title');
-      const sauceDesc = document.getElementById('sauce-result-desc');
-      const saucePresetBtns = document.querySelectorAll('.sauce-preset-btn');
-
-      const chiliCoords = [
-        [44, 52], [68, 44], [58, 68], [74, 64], [48, 74], [62, 48], [39, 62], [72, 54]
-      ];
-      const sesameCoords = [
-        [52, 42], [66, 56], [46, 64], [60, 76], [76, 48], [55, 58]
-      ];
-
-      function updateSauce() {
-        const soy = Number(sSoy.value);
-        const vin = Number(sVinegar.value);
-        const chili = Number(sChili.value);
-        const ses = Number(sSesame.value);
-
-        vSoy.textContent = `${soy} 스푼`;
-        vVinegar.textContent = `${vin} 스푼`;
-        vChili.textContent = chili === 0 ? '없음' : `${chili} 꼬집`;
-        vSesame.textContent = ses === 0 ? '없음' : `${ses} 방울`;
-
-        const r = Math.min(165, 42 + chili * 26 + vin * 8);
-        const g = Math.min(95, 22 + vin * 12 + ses * 7 - soy * 2);
-        const b = Math.max(8, 14 + vin * 4 - soy * 2);
-        sauceLiquid.setAttribute('fill', `rgb(${r}, ${Math.max(14, g)}, ${b})`);
-
-        chiliGroup.innerHTML = chiliCoords.slice(0, chili * 2).map(([cx, cy]) =>
-          `<circle cx="${cx}" cy="${cy}" r="2.6" fill="#D9442B" />`
-        ).join('');
-        chiliGroup.setAttribute('opacity', chili > 0 ? '0.95' : '0');
-
-        sesameGroup.innerHTML = sesameCoords.slice(0, Math.min(6, ses * 2)).map(([cx, cy]) =>
-          `<ellipse cx="${cx}" cy="${cy}" rx="2.2" ry="1.3" fill="#F2DFB6" transform="rotate(30 ${cx} ${cy})" />`
-        ).join('');
-        sesameGroup.setAttribute('opacity', ses > 0 ? '0.9' : '0');
-
-        if (chili >= 3) {
-          sauceTitle.textContent = '매콤칼칼 야식 특제 소스';
-          sauceDesc.textContent = '알싸한 고춧가루와 고소한 마늘 향이 바삭한 군만두의 기름기를 싹 잡아줍니다. 맥주 안주에 최고!';
-        } else if (vin >= 3) {
-          sauceTitle.textContent = '상큼 깔끔 찐만두 초간장';
-          sauceDesc.textContent = '산뜻한 산미가 입안을 개운하게 열어주어, 촉촉한 찐만두와 새우 왕교자에 환상적으로 어울립니다.';
-        } else if (ses >= 3) {
-          sauceTitle.textContent = '고소함 폭발 참기름 마늘장';
-          sauceDesc.textContent = '은은한 참기름과 마늘 풍미가 김치 왕교자의 칼칼한 맛을 부드럽고 깊게 감싸줍니다.';
-        } else {
-          sauceTitle.textContent = '황금 비율 클래식 초간장';
-          sauceDesc.textContent = '간장의 깊은 감칠맛과 식초의 산뜻함이 균형을 이뤄, 비비고 왕교자 본연의 육즙을 가장 깔끔하게 살려줍니다.';
-        }
-      }
-
-      const saucePresets = {
-        classic: { soy: 2, vin: 1, chili: 1, ses: 1 },
-        spicy: { soy: 2, vin: 1, chili: 4, ses: 2 },
-        tangy: { soy: 2, vin: 4, chili: 0, ses: 1 }
-      };
-
-      function applySaucePreset(key) {
-        const p = saucePresets[key];
-        if (!p) return;
-        sSoy.value = p.soy;
-        sVinegar.value = p.vin;
-        sChili.value = p.chili;
-        sSesame.value = p.ses;
-        saucePresetBtns.forEach((b) => b.classList.toggle('active', b.dataset.preset === key));
-        updateSauce();
-      }
-
-      [sSoy, sVinegar, sChili, sSesame].forEach((input) => {
-        input.addEventListener('input', () => {
-          saucePresetBtns.forEach((b) => b.classList.remove('active'));
-          updateSauce();
-        });
-      });
-
-      saucePresetBtns.forEach((btn) => {
-        btn.addEventListener('click', () => applySaucePreset(btn.dataset.preset));
-      });
-
-      document.getElementById('lineup-sauce-cta').addEventListener('click', () => {
-        applySaucePreset(lineupData[activeLineup].sauce);
-        showToast(`${lineupData[activeLineup].name}에 어울리는 소스 비율을 세팅했습니다.`);
-      });
-
-      updateSauce();
 
       /* 10. Smooth FAQ Accordion */
       const faqItems = document.querySelectorAll('.faq-item');
