@@ -25,6 +25,7 @@
       --amber: #D9822B;
       --amber-light: #F2B56B;
       --max-w: 1500px;
+      --content-padding: clamp(20px, 4vw, 60px);
       --radius-lg: 24px;
       --radius-md: 16px;
       --font-title: "Gowun Batang", Georgia, serif;
@@ -82,7 +83,7 @@
       width: 100%;
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 clamp(20px, 4vw, 60px);
+      padding: 0 var(--content-padding);
     }
 
     /* Scroll Progress Solid Hairline */
@@ -932,7 +933,8 @@
       gap: 24px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding: 4px clamp(20px, 4vw, 60px) 24px;
+      margin-inline-start: calc(max(0px, (100% - var(--max-w)) / 2) + var(--content-padding));
+      padding: 4px var(--content-padding) 24px 0;
       scrollbar-width: none;
     }
 
@@ -2004,7 +2006,7 @@
         </div>
       </div>
 
-      <div class="filmstrip-track" id="filmstrip-track">
+      <div class="filmstrip-track" id="filmstrip-track" tabindex="0" role="region" aria-label="왕교자 조리 방법 가로 목록">
         <article class="film-card">
           <img src="images/04_original_wanggyoza.jpg" alt="바삭한 날개가 살아 있는 군만두" />
           <div class="film-body">
@@ -2620,12 +2622,15 @@
 
       /* 6. Horizontal Filmstrip Controls */
       const filmTrack = document.getElementById('filmstrip-track');
-      document.getElementById('film-prev').addEventListener('click', () => {
-        filmTrack.scrollBy({ left: -464, behavior: 'smooth' });
-      });
-      document.getElementById('film-next').addEventListener('click', () => {
-        filmTrack.scrollBy({ left: 464, behavior: 'smooth' });
-      });
+      function scrollFilmCards(direction) {
+        const firstCard = filmTrack.firstElementChild;
+        const cardGap = parseFloat(getComputedStyle(filmTrack).columnGap);
+        const step = firstCard.getBoundingClientRect().width + cardGap;
+        filmTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
+      }
+
+      document.getElementById('film-prev').addEventListener('click', () => scrollFilmCards(-1));
+      document.getElementById('film-next').addEventListener('click', () => scrollFilmCards(1));
 
       /* 7. Signature 3종 Lineup Carousel */
       const lineupData = [
