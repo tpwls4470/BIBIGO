@@ -323,15 +323,47 @@
     }
 
     /* Reveal Animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        --reveal-x: 0px;
+        --reveal-y: clamp(44px, 7vw, 104px);
+        --reveal-scale: 0.97;
+        opacity: 0;
+        transform: translate3d(var(--reveal-x), var(--reveal-y), 0) scale(var(--reveal-scale));
+        transition:
+          opacity 0.7s ease-out var(--reveal-delay, 0ms),
+          transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+      }
 
-    .reveal.in-view {
-      opacity: 1;
-      transform: translateY(0);
+      .reveal-from-left { --reveal-x: clamp(-120px, -8vw, -42px); --reveal-y: 42px; }
+      .reveal-from-right { --reveal-x: clamp(42px, 8vw, 120px); --reveal-y: 42px; }
+      .reveal-zoom { --reveal-scale: 0.88; }
+
+      .reveal-wipe {
+        --reveal-y: 72px;
+        clip-path: inset(17% 8% 0 round var(--radius-lg));
+        transition:
+          opacity 0.7s ease-out,
+          transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+          clip-path 1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal.in-view {
+        opacity: 1;
+        transform: none;
+      }
+
+      .reveal-wipe.in-view { clip-path: inset(-16%); }
+
+      @media (min-width: 961px) {
+        .flip-grid .reveal:nth-child(2), .recommend-cards .reveal:nth-child(2) { --reveal-delay: 90ms; }
+        .flip-grid .reveal:nth-child(3), .recommend-cards .reveal:nth-child(3) { --reveal-delay: 180ms; }
+        .flip-grid .reveal:nth-child(4), .recommend-cards .reveal:nth-child(4) { --reveal-delay: 270ms; }
+      }
+
+      @media (max-width: 600px) {
+        .reveal-from-left, .reveal-from-right { --reveal-x: 0px; }
+      }
     }
 
     /* =========================================
@@ -380,34 +412,40 @@
       z-index: 1;
       overflow: hidden;
       pointer-events: none;
+      --steam-base: 42%;
+      --steam-center: 50%;
     }
 
     .food-steam span {
       position: absolute;
-      left: var(--steam-x);
-      bottom: var(--steam-base, 22%);
-      width: clamp(34px, 6vw, 100px);
-      height: clamp(82px, 15vw, 225px);
+      left: calc(var(--steam-center) + var(--steam-offset));
+      bottom: var(--steam-base);
+      width: 13%;
+      height: 36%;
       border-radius: 50%;
-      background: radial-gradient(ellipse, rgba(255, 249, 232, 0.62) 0%, rgba(255, 249, 232, 0.20) 48%, transparent 72%);
-      filter: blur(10px);
-      animation: foodSteamRise var(--steam-duration) linear var(--steam-delay) infinite;
+      background:
+        radial-gradient(ellipse at 48% 68%, rgba(255, 250, 235, 0.85), transparent 71%),
+        radial-gradient(ellipse at 59% 34%, rgba(255, 250, 235, 0.44), transparent 67%);
+      filter: blur(clamp(4px, 0.55vw, 10px));
+      transform-origin: 50% 95%;
+      animation: foodSteamRise var(--steam-duration) ease-out var(--steam-delay) infinite;
     }
 
-    .food-steam span:nth-child(1) { --steam-x: 33%; --steam-duration: 5s; --steam-delay: -1s; --steam-drift: 28px; }
-    .food-steam span:nth-child(2) { --steam-x: 42%; --steam-duration: 6s; --steam-delay: -4s; --steam-drift: -36px; }
-    .food-steam span:nth-child(3) { --steam-x: 49%; --steam-duration: 5.6s; --steam-delay: -2.2s; --steam-drift: 34px; }
-    .food-steam span:nth-child(4) { --steam-x: 57%; --steam-duration: 6.3s; --steam-delay: -5.4s; --steam-drift: -28px; }
-    .food-steam span:nth-child(5) { --steam-x: 64%; --steam-duration: 5.2s; --steam-delay: -3s; --steam-drift: 42px; }
+    .food-steam span:nth-child(1) { --steam-offset: -15%; --steam-duration: 4.6s; --steam-delay: -1.4s; --steam-drift: -46%; }
+    .food-steam span:nth-child(2) { --steam-offset: -7%; --steam-duration: 5.8s; --steam-delay: -4.1s; --steam-drift: 35%; }
+    .food-steam span:nth-child(3) { --steam-offset: 0%; --steam-duration: 4.9s; --steam-delay: -2.4s; --steam-drift: -35%; }
+    .food-steam span:nth-child(4) { --steam-offset: 7%; --steam-duration: 5.4s; --steam-delay: -4.6s; --steam-drift: 57%; }
+    .food-steam span:nth-child(5) { --steam-offset: 15%; --steam-duration: 4.7s; --steam-delay: -3.3s; --steam-drift: -25%; }
 
-    .hero-steam { --steam-base: 20%; opacity: 0.78; }
-    .ba-before .food-steam { opacity: 0.62; }
+    .tilt-img-wrap .food-steam { --steam-base: 43%; }
+    .ba-before .food-steam { --steam-center: 38%; --steam-base: 30%; opacity: 0.78; }
+    .ba-after .food-steam { --steam-center: 65%; --steam-base: 32%; }
 
     @keyframes foodSteamRise {
-      0% { opacity: 0; transform: translate(-50%, 25%) scale(0.46) rotate(-8deg); }
-      22% { opacity: 0.72; }
-      65% { opacity: 0.42; }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--steam-drift)), -140%) scale(1.48) rotate(23deg); }
+      0% { opacity: 0; transform: translate(-50%, 45%) scale(0.28, 0.40); }
+      16% { opacity: 0.82; }
+      52% { opacity: 0.50; transform: translate(-65%, -18%) scale(0.82, 1) rotate(-13deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--steam-drift)), -108%) scale(1.66, 1.38) rotate(19deg); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1596,6 +1634,11 @@
       gap: 24px;
     }
 
+    .finale-logo {
+      width: clamp(92px, 10vw, 132px);
+      height: auto;
+    }
+
     .finale-title {
       font-family: var(--font-title);
       font-size: clamp(30px, 4vw, 54px);
@@ -1771,7 +1814,6 @@
       <div class="hero-bg">
         <img src="images/hero-skillet.webp" alt="노릇하게 구워낸 비비고 왕교자" />
       </div>
-      <div class="food-steam hero-steam" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 
       <div class="inner-1500">
         <div class="hero-grid">
@@ -1810,6 +1852,7 @@
             <div class="hero-tilt-card" id="hero-tilt-card">
               <div class="tilt-img-wrap">
                 <img src="images/03_anatomy_cross_section.jpg" alt="반으로 가른 비비고 왕교자 단면과 가득 찬 속재료" />
+                <div class="food-steam" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
               </div>
               <div class="tilt-body">
                 <div class="tilt-eyebrow">JUICY CROSS-SECTION</div>
@@ -1863,7 +1906,7 @@
             </div>
           </div>
 
-          <div class="macro-frame reveal">
+          <div class="macro-frame reveal reveal-from-right">
             <img src="images/02_intro_fresh_ingredients.jpg" alt="신선한 부추, 배추, 마늘과 함께 빚어낸 비비고 왕교자" />
             <div class="macro-caption">
               <strong>돼지고기 · 부추 · 양파 · 양배추 · 대파 · 두부 · 당면</strong>
@@ -1879,7 +1922,7 @@
          ========================================= -->
     <section class="sec-compare" id="compare">
       <div class="inner-1500">
-        <div class="compare-header reveal">
+        <div class="compare-header reveal reveal-from-left">
           <div>
             <span class="kicker kicker-dark">CRISPY OR JUICY · YOUR CALL</span>
             <h2 class="sec-title">바삭한 군만두 vs 촉촉한 찐만두</h2>
@@ -1894,7 +1937,7 @@
           </div>
         </div>
 
-        <div class="ba-stage reveal" id="ba-stage" role="slider" aria-label="군만두와 찐만두 비교 슬라이더" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+        <div class="ba-stage reveal reveal-wipe" id="ba-stage" role="slider" aria-label="군만두와 찐만두 비교 슬라이더" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
           <div class="ba-layer ba-before">
             <img src="images/01_hero_pan_seared.jpg" alt="노릇하게 구워진 바삭한 군만두" />
             <div class="food-steam" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
@@ -1933,8 +1976,8 @@
           <p class="craft-hint">각 카드를 클릭하면 겉과 속의 숨은 매력이 펼쳐집니다.</p>
         </div>
 
-        <div class="flip-grid reveal">
-          <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+        <div class="flip-grid">
+          <article class="flip-card reveal reveal-zoom" tabindex="0" role="button" aria-pressed="false">
             <div class="flip-inner">
               <div class="flip-face flip-front">
                 <div class="flip-num num">01</div>
@@ -1956,7 +1999,7 @@
             </div>
           </article>
 
-          <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+          <article class="flip-card reveal reveal-zoom" tabindex="0" role="button" aria-pressed="false">
             <div class="flip-inner">
               <div class="flip-face flip-front">
                 <div class="flip-num num">02</div>
@@ -1978,7 +2021,7 @@
             </div>
           </article>
 
-          <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+          <article class="flip-card reveal reveal-zoom" tabindex="0" role="button" aria-pressed="false">
             <div class="flip-inner">
               <div class="flip-face flip-front">
                 <div class="flip-num num">03</div>
@@ -2000,7 +2043,7 @@
             </div>
           </article>
 
-          <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+          <article class="flip-card reveal reveal-zoom" tabindex="0" role="button" aria-pressed="false">
             <div class="flip-inner">
               <div class="flip-face flip-front">
                 <div class="flip-num num">04</div>
@@ -2113,7 +2156,7 @@
           </div>
         </div>
 
-        <div class="lineup-stage reveal" id="lineup-stage">
+        <div class="lineup-stage reveal reveal-wipe" id="lineup-stage">
           <div class="lineup-photo-wrap">
             <img id="lineup-img" src="images/lineup-original.webp" alt="비비고 왕교자 오리지널" />
           </div>
@@ -2158,7 +2201,7 @@
     <section class="sec-recommend" id="recommend">
       <div class="inner-1500">
         <div class="recommend-split">
-          <div class="recommend-sticky reveal">
+          <div class="recommend-sticky reveal reveal-from-left">
             <span class="kicker">MOOD &amp; MOMENT PICKER</span>
             <h2 class="sec-title">지금 내 기분에<br />딱 맞는 왕교자 고르기</h2>
             <p class="sec-lead" style="margin-top: 16px;">
@@ -2166,8 +2209,8 @@
             </p>
           </div>
 
-          <div class="recommend-cards reveal">
-            <button type="button" class="rec-card" data-product="0">
+          <div class="recommend-cards">
+            <button type="button" class="rec-card reveal reveal-from-right" data-product="0">
               <div class="rec-num num">01</div>
               <div>
                 <h3 class="rec-mood">퇴근 후 시원한 맥주와<br />바삭한 야식이 당길 때</h3>
@@ -2179,7 +2222,7 @@
               </div>
             </button>
 
-            <button type="button" class="rec-card" data-product="1">
+            <button type="button" class="rec-card reveal reveal-from-right" data-product="1">
               <div class="rec-num num">02</div>
               <div>
                 <h3 class="rec-mood">느끼함 없이 칼칼하게<br />입맛을 돋우고 싶을 때</h3>
@@ -2191,7 +2234,7 @@
               </div>
             </button>
 
-            <button type="button" class="rec-card" data-product="2">
+            <button type="button" class="rec-card reveal reveal-from-right" data-product="2">
               <div class="rec-num num">03</div>
               <div>
                 <h3 class="rec-mood">주말 브런치나 손님상에<br />특별한 별미를 올릴 때</h3>
@@ -2203,7 +2246,7 @@
               </div>
             </button>
 
-            <button type="button" class="rec-card" data-product="0">
+            <button type="button" class="rec-card reveal reveal-from-right" data-product="0">
               <div class="rec-num num">04</div>
               <div>
                 <h3 class="rec-mood">비 오는 날, 뜨끈한<br />만둣국 한 그릇이 그리울 때</h3>
@@ -2225,7 +2268,7 @@
     <section class="sec-sauce-moments" id="sauce-moments">
       <div class="inner-1500">
         <div class="sauce-grid">
-          <div class="reveal">
+          <div class="reveal reveal-from-left">
             <span class="kicker kicker-dark">SAUCE PAIRINGS</span>
             <h2 class="sec-title" style="font-size: clamp(26px, 2.8vw, 38px);">왕교자에 어울리는 소스 추천</h2>
             <div class="sauce-recipes">
@@ -2259,7 +2302,7 @@
             </div>
           </div>
 
-          <div class="reveal">
+          <div class="reveal reveal-from-right">
             <span class="kicker kicker-dark">CRAVING MOMENTS</span>
             <h2 class="sec-title" style="font-size: clamp(26px, 2.8vw, 38px); margin-bottom: 24px;">왕교자가 가장 맛있는 시간</h2>
             <div class="moments-collage">
@@ -2326,7 +2369,7 @@
           </article>
         </div>
 
-        <div class="faq-layout reveal">
+        <div class="faq-layout reveal reveal-from-right">
           <div>
             <span class="kicker">BEFORE YOU COOK</span>
             <h2 class="sec-title" style="font-size: clamp(26px, 2.8vw, 38px);">구매·조리 전<br />자주 묻는 질문</h2>
@@ -2397,11 +2440,8 @@
       </div>
 
       <div class="inner-1500">
-        <div class="finale-inner reveal">
-          <svg width="136" height="42" viewBox="0 0 130 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="bibigo 로고">
-            <rect x="1" y="1" width="128" height="38" rx="19" fill="#1E4620" stroke="#5DA656" stroke-width="1.5"/>
-            <path fill="#FAF7F0" d="M40.441 26.294Q39.663 26.294 38.865 25.895Q38.068 25.496 37.374 24.719H37.27L36.975 26H34.056V9.221H37.794V13.253L37.69 15.038Q38.361 14.429 39.159 14.093Q39.957 13.757 40.776 13.757Q42.204 13.757 43.255 14.502Q44.305 15.248 44.882 16.613Q45.459 17.978 45.459 19.805Q45.459 21.863 44.735 23.322Q44.011 24.782 42.866 25.538Q41.721 26.294 40.441 26.294ZM39.559 23.228Q40.126 23.228 40.598 22.892Q41.07 22.556 41.343 21.821Q41.617 21.086 41.617 19.889Q41.617 18.839 41.407 18.157Q41.197 17.474 40.776 17.138Q40.356 16.802 39.684 16.802Q39.16 16.802 38.719 17.044Q38.278 17.285 37.794 17.81V22.535Q38.215 22.934 38.677 23.081Q39.139 23.228 39.559 23.228ZM47.455 26V14.051H51.193V26ZM49.324 12.392Q48.379 12.392 47.812 11.867Q47.245 11.342 47.245 10.46Q47.245 9.599 47.812 9.074Q48.379 8.549 49.324 8.549Q50.248 8.549 50.825 9.074Q51.403 9.599 51.403 10.46Q51.403 11.342 50.825 11.867Q50.248 12.392 49.324 12.392ZM60.16 26.294Q59.383 26.294 58.585 25.895Q57.787 25.496 57.093 24.719H56.989L56.694 26H53.776V9.221H57.514V13.253L57.409 15.038Q58.081 14.429 58.879 14.093Q59.677 13.757 60.495 13.757Q61.924 13.757 62.974 14.502Q64.023 15.248 64.601 16.613Q65.178 17.978 65.178 19.805Q65.178 21.863 64.454 23.322Q63.73 24.782 62.585 25.538Q61.441 26.294 60.16 26.294ZM59.278 23.228Q59.845 23.228 60.317 22.892Q60.79 22.556 61.062 21.821Q61.336 21.086 61.336 19.889Q61.336 18.839 61.126 18.157Q60.916 17.474 60.495 17.138Q60.075 16.802 59.404 16.802Q58.879 16.802 58.438 17.044Q57.996 17.285 57.514 17.81V22.535Q57.934 22.934 58.395 23.081Q58.858 23.228 59.278 23.228ZM67.174 26V14.051H70.912V26ZM69.043 12.392Q68.097 12.392 67.531 11.867Q66.964 11.342 66.964 10.46Q66.964 9.599 67.531 9.074Q68.097 8.549 69.043 8.549Q69.967 8.549 70.544 9.074Q71.121 9.599 71.121 10.46Q71.121 11.342 70.544 11.867Q69.967 12.392 69.043 12.392ZM77.779 31.019Q76.413 31.019 75.269 30.715Q74.124 30.41 73.453 29.748Q72.781 29.087 72.781 28.016Q72.781 27.281 73.201 26.682Q73.621 26.084 74.46 25.664V25.559Q73.999 25.244 73.684 24.751Q73.368 24.257 73.368 23.501Q73.368 22.871 73.746 22.273Q74.124 21.674 74.713 21.275V21.191Q74.061 20.75 73.568 19.941Q73.075 19.133 73.075 18.083Q73.075 16.634 73.788 15.668Q74.502 14.702 75.647 14.229Q76.791 13.757 78.073 13.757Q78.597 13.757 79.081 13.831Q79.564 13.904 79.963 14.051H84.352V16.76H82.525Q82.651 17.012 82.745 17.401Q82.84 17.789 82.84 18.209Q82.84 19.595 82.199 20.487Q81.559 21.38 80.477 21.8Q79.395 22.22 78.073 22.22Q77.779 22.22 77.422 22.167Q77.065 22.115 76.666 22.01Q76.477 22.199 76.382 22.367Q76.288 22.535 76.288 22.85Q76.288 23.249 76.686 23.448Q77.085 23.648 78.052 23.648H79.942Q82.147 23.648 83.354 24.373Q84.561 25.097 84.561 26.714Q84.561 27.974 83.732 28.94Q82.903 29.906 81.38 30.462Q79.858 31.019 77.779 31.019ZM78.073 19.973Q78.514 19.973 78.86 19.763Q79.207 19.553 79.406 19.133Q79.606 18.713 79.606 18.083Q79.606 17.474 79.406 17.075Q79.207 16.676 78.86 16.466Q78.514 16.256 78.073 16.256Q77.653 16.256 77.306 16.466Q76.96 16.676 76.76 17.075Q76.561 17.474 76.561 18.083Q76.561 18.713 76.76 19.133Q76.96 19.553 77.306 19.763Q77.653 19.973 78.073 19.973ZM78.367 28.688Q79.144 28.688 79.721 28.509Q80.299 28.331 80.635 28.037Q80.971 27.743 80.971 27.365Q80.971 26.819 80.519 26.662Q80.067 26.504 79.228 26.504H78.094Q77.442 26.504 77.064 26.473Q76.686 26.441 76.392 26.357Q76.12 26.609 75.983 26.872Q75.847 27.134 75.847 27.428Q75.847 28.058 76.54 28.373Q77.233 28.688 78.367 28.688ZM91.198 26.294Q89.686 26.294 88.341 25.549Q86.998 24.803 86.168 23.396Q85.339 21.989 85.339 20.015Q85.339 18.041 86.168 16.645Q86.998 15.248 88.341 14.502Q89.686 13.757 91.198 13.757Q92.332 13.757 93.382 14.177Q94.431 14.597 95.251 15.405Q96.07 16.214 96.553 17.369Q97.036 18.524 97.036 20.015Q97.036 21.989 96.206 23.396Q95.377 24.803 94.043 25.549Q92.71 26.294 91.198 26.294ZM91.198 23.27Q91.891 23.27 92.342 22.871Q92.794 22.472 93.004 21.737Q93.214 21.002 93.214 20.015Q93.214 19.028 93.004 18.303Q92.794 17.579 92.342 17.18Q91.891 16.781 91.198 16.781Q90.505 16.781 90.053 17.18Q89.602 17.579 89.381 18.303Q89.161 19.028 89.161 20.015Q89.161 21.002 89.381 21.737Q89.602 22.472 90.053 22.871Q90.505 23.27 91.198 23.27Z"/>
-          </svg>
+        <div class="finale-inner reveal reveal-zoom">
+          <img class="finale-logo" src="logos/bibigo-official.svg" alt="비비고" width="159" height="117" />
           <h2 class="finale-title">오늘 밤 냉동실 문을 여는 순간,<br />가장 맛있는 한 입이 시작됩니다</h2>
           <p class="finale-sub">Live Delicious — 한식으로 더 맛있는 일상, 비비고 왕교자</p>
           <div class="hero-cta-row" style="justify-content: center; margin-bottom: 0;">
