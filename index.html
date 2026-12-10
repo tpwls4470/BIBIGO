@@ -51,7 +51,7 @@
       background: var(--charcoal-deep);
       color: var(--ivory);
       line-height: 1.65;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     img {
@@ -805,7 +805,7 @@
 
     .flip-card {
       perspective: 1200px;
-      height: 360px;
+      height: 430px;
       cursor: pointer;
     }
 
@@ -836,6 +836,13 @@
 
     .flip-front {
       background: var(--charcoal-card);
+    }
+
+    .flip-photo {
+      width: 100%;
+      height: 142px;
+      object-fit: cover;
+      border-radius: 10px;
     }
 
     .flip-front:hover {
@@ -898,9 +905,31 @@
        SECTION 5: HORIZONTAL FILMSTRIP GALLERY
        ========================================= */
     .sec-filmstrip {
-      padding: clamp(88px, 10vw, 140px) 0;
       background: var(--charcoal);
-      overflow: hidden;
+      scroll-margin-top: 76px;
+    }
+
+    .filmstrip-panel {
+      padding: clamp(88px, 10vw, 140px) 0;
+    }
+
+    .sec-filmstrip.has-scroll-gallery {
+      min-height: calc(var(--film-panel-height) + var(--film-scroll-distance));
+    }
+
+    .has-scroll-gallery .filmstrip-panel {
+      position: sticky;
+      top: 76px;
+    }
+
+    .has-scroll-gallery .filmstrip-track {
+      scroll-snap-type: none;
+    }
+
+    @media (min-width: 768px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+      .filmstrip-panel {
+        padding: 24px 0;
+      }
     }
 
     .filmstrip-head {
@@ -1290,6 +1319,21 @@
       scroll-margin-top: 100px;
     }
 
+
+    .sauce-recipe {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(84px, 22%, 136px);
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sauce-photo {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
     .sauce-recipe:target {
       border-color: var(--green-brand);
       box-shadow: 0 0 0 2px rgba(46, 107, 48, 0.18);
@@ -1601,7 +1645,7 @@
         padding-top: 112px;
       }
       .flip-card {
-        height: 300px;
+        height: 410px;
       }
     }
 
@@ -1810,7 +1854,7 @@
             <span class="kicker kicker-dark">CRISPY OR JUICY · YOUR CALL</span>
             <h2 class="sec-title">바삭한 군만두 vs 촉촉한 찐만두</h2>
             <p class="sec-lead sec-lead-dark" style="margin-top: 12px;">
-              오늘 밤은 어떤 식감이 더 당기나요? 슬라이더를 좌우로 밀어 두 가지 매력을 직접 비교해보세요.
+              슬라이더를 밀어 군만두와 찐만두의 식감을 비교해보세요.
             </p>
           </div>
           <div class="compare-presets">
@@ -1862,6 +1906,7 @@
             <div class="flip-inner">
               <div class="flip-face flip-front">
                 <div class="flip-num num">01</div>
+                <img class="flip-photo" src="images/03_anatomy_cross_section.jpg" alt="육즙이 가득한 왕교자 단면" loading="lazy" />
                 <div>
                   <h3 class="flip-title">베어 무는 순간<br />터져 나오는 육즙</h3>
                   <p class="flip-sub">앞니가 만두피를 가르는 순간, 뜨겁고 진한 고기 육즙이 입안을 채웁니다.</p>
@@ -1883,6 +1928,7 @@
             <div class="flip-inner">
               <div class="flip-face flip-front">
                 <div class="flip-num num">02</div>
+                <img class="flip-photo" src="images/07_steamed_bamboo.jpg" alt="대나무 찜기에 담긴 찐만두" loading="lazy" />
                 <div>
                   <h3 class="flip-title">구우면 바삭,<br />찌면 말랑한 피</h3>
                   <p class="flip-sub">두껍고 퍽퍽한 피는 이제 그만. 얇지만 젓가락으로 들어도 쉽게 터지지 않습니다.</p>
@@ -1904,6 +1950,7 @@
             <div class="flip-inner">
               <div class="flip-face flip-front">
                 <div class="flip-num num">03</div>
+                <img class="flip-photo" src="images/04_original_wanggyoza.jpg" alt="팬에 노릇하게 구운 왕교자" loading="lazy" />
                 <div>
                   <h3 class="flip-title">한 알만 먹어도<br />꽉 차는 만족감</h3>
                   <p class="flip-sub">조선 후기 궁중 '미만두'에서 영감을 얻은 넉넉한 물결 모양에 속을 아낌없이 채웠습니다.</p>
@@ -1925,6 +1972,7 @@
             <div class="flip-inner">
               <div class="flip-face flip-front">
                 <div class="flip-num num">04</div>
+                <img class="flip-photo" src="images/02_intro_fresh_ingredients.jpg" alt="왕교자와 신선한 채소 재료" loading="lazy" />
                 <div>
                   <h3 class="flip-title">방금 빚은 듯<br />살아 있는 채소 향</h3>
                   <p class="flip-sub">냉동 만두라는 사실을 잊게 만드는 싱그러운 부추와 아삭한 양배추의 식감.</p>
@@ -1949,68 +1997,70 @@
          SECTION 5: HORIZONTAL FILMSTRIP GALLERY
          ========================================= -->
     <section class="sec-filmstrip" id="filmstrip">
-      <div class="inner-1500">
-        <div class="filmstrip-head reveal">
-          <div>
-            <span class="kicker">EVERY WAY TO CRAVE</span>
-            <h2 class="sec-title">어떻게 조리해도 완벽한 한 그릇</h2>
-          </div>
-          <div class="film-controls">
-            <button type="button" class="circle-btn" id="film-prev" aria-label="이전 장면">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
-            <button type="button" class="circle-btn" id="film-next" aria-label="다음 장면">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
+      <div class="filmstrip-panel">
+        <div class="inner-1500">
+          <div class="filmstrip-head reveal">
+            <div>
+              <span class="kicker">EVERY WAY TO CRAVE</span>
+              <h2 class="sec-title">어떻게 조리해도 완벽한 한 그릇</h2>
+            </div>
+            <div class="film-controls">
+              <button type="button" class="circle-btn" id="film-prev" aria-label="이전 장면">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="circle-btn" id="film-next" aria-label="다음 장면">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="filmstrip-track" id="filmstrip-track" tabindex="0" role="region" aria-label="왕교자 조리 방법 가로 목록">
-        <article class="film-card">
-          <img src="images/04_original_wanggyoza.jpg" alt="바삭한 날개가 살아 있는 군만두" />
-          <div class="film-body">
-            <div class="film-scene num">SCENE 01 · PAN-SEARED</div>
-            <h3 class="film-title">바삭한 날개까지 완벽한 군만두</h3>
-            <p class="film-desc">달군 팬 위에서 치이익 소리와 함께 노릇하게 익어가는 황금빛 바닥. 첫 입의 바삭함이 모든 피로를 녹입니다.</p>
-          </div>
-        </article>
+        <div class="filmstrip-track" id="filmstrip-track" tabindex="0" role="region" aria-label="왕교자 조리 방법 가로 목록">
+          <article class="film-card">
+            <img src="images/04_original_wanggyoza.jpg" alt="바삭한 날개가 살아 있는 군만두" />
+            <div class="film-body">
+              <div class="film-scene num">SCENE 01 · PAN-SEARED</div>
+              <h3 class="film-title">바삭한 날개까지 완벽한 군만두</h3>
+              <p class="film-desc">달군 팬 위에서 치이익 소리와 함께 노릇하게 익어가는 황금빛 바닥. 첫 입의 바삭함이 모든 피로를 녹입니다.</p>
+            </div>
+          </article>
 
-        <article class="film-card">
-          <img src="images/07_steamed_bamboo.jpg" alt="김이 모락모락 오르는 대나무 찜기 찐만두" />
-          <div class="film-body">
-            <div class="film-scene num">SCENE 02 · BAMBOO STEAMED</div>
-            <h3 class="film-title">김이 모락모락, 투명한 찐만두</h3>
-            <p class="film-desc">찜기 뚜껑을 여는 순간 퍼지는 따끈한 수증기. 속이 은은히 비치는 쫄깃한 피에 간장을 살짝 찍어 먹으면 끝.</p>
-          </div>
-        </article>
+          <article class="film-card">
+            <img src="images/07_steamed_bamboo.jpg" alt="김이 모락모락 오르는 대나무 찜기 찐만두" />
+            <div class="film-body">
+              <div class="film-scene num">SCENE 02 · BAMBOO STEAMED</div>
+              <h3 class="film-title">김이 모락모락, 투명한 찐만두</h3>
+              <p class="film-desc">찜기 뚜껑을 여는 순간 퍼지는 따끈한 수증기. 속이 은은히 비치는 쫄깃한 피에 간장을 살짝 찍어 먹으면 끝.</p>
+            </div>
+          </article>
 
-        <article class="film-card">
-          <img src="images/05_kimchi_wanggyoza.jpg" alt="아삭하고 칼칼한 비비고 김치 왕교자" />
-          <div class="film-body">
-            <div class="film-scene num">SCENE 03 · KIMCHI KICK</div>
-            <h3 class="film-title">입맛을 깨우는 칼칼한 김치 왕교자</h3>
-            <p class="film-desc">큼직하게 썬 김치와 무의 아삭함이 씹힐 때마다 개운하게 터져, 느끼함 없이 끝까지 손이 갑니다.</p>
-          </div>
-        </article>
+          <article class="film-card">
+            <img src="images/05_kimchi_wanggyoza.jpg" alt="아삭하고 칼칼한 비비고 김치 왕교자" />
+            <div class="film-body">
+              <div class="film-scene num">SCENE 03 · KIMCHI KICK</div>
+              <h3 class="film-title">입맛을 깨우는 칼칼한 김치 왕교자</h3>
+              <p class="film-desc">큼직하게 썬 김치와 무의 아삭함이 씹힐 때마다 개운하게 터져, 느끼함 없이 끝까지 손이 갑니다.</p>
+            </div>
+          </article>
 
-        <article class="film-card">
-          <img src="images/06_shrimp_wanggyoza.jpg" alt="통통한 새우가 들어있는 비비고 새우 왕교자" />
-          <div class="film-body">
-            <div class="film-scene num">SCENE 04 · WHOLE SHRIMP</div>
-            <h3 class="film-title">탱글한 새우가 톡 터지는 한 입</h3>
-            <p class="film-desc">단면을 가르면 선명하게 드러나는 통통한 새우살. 바다의 진한 감칠맛과 달큰한 채소가 고급스럽게 어우러집니다.</p>
-          </div>
-        </article>
+          <article class="film-card">
+            <img src="images/06_shrimp_wanggyoza.jpg" alt="통통한 새우가 들어있는 비비고 새우 왕교자" />
+            <div class="film-body">
+              <div class="film-scene num">SCENE 04 · WHOLE SHRIMP</div>
+              <h3 class="film-title">탱글한 새우가 톡 터지는 한 입</h3>
+              <p class="film-desc">단면을 가르면 선명하게 드러나는 통통한 새우살. 바다의 진한 감칠맛과 달큰한 채소가 고급스럽게 어우러집니다.</p>
+            </div>
+          </article>
 
-        <article class="film-card">
-          <img src="images/08_manduguk_broth.jpg" alt="진한 사골 국물의 뜨끈한 만둣국" />
-          <div class="film-body">
-            <div class="film-scene num">SCENE 05 · WARM BROTH</div>
-            <h3 class="film-title">진한 사골 국물에 풀어낸 만둣국</h3>
-            <p class="film-desc">뽀얀 사골 육수에 왕교자 몇 알과 계란 지단만 올리면, 몸까지 녹는 든든한 한 그릇이 금세 완성됩니다.</p>
-          </div>
-        </article>
+          <article class="film-card">
+            <img src="images/08_manduguk_broth.jpg" alt="진한 사골 국물의 뜨끈한 만둣국" />
+            <div class="film-body">
+              <div class="film-scene num">SCENE 05 · WARM BROTH</div>
+              <h3 class="film-title">진한 사골 국물에 풀어낸 만둣국</h3>
+              <p class="film-desc">뽀얀 사골 육수에 왕교자 몇 알과 계란 지단만 올리면, 몸까지 녹는 든든한 한 그릇이 금세 완성됩니다.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -2148,22 +2198,31 @@
             <h2 class="sec-title" style="font-size: clamp(26px, 2.8vw, 38px);">왕교자에 어울리는 소스 추천</h2>
             <div class="sauce-recipes">
               <article class="sauce-recipe" id="sauce-classic">
-                <span class="kicker kicker-dark">왕교자 오리지널</span>
-                <h3>클래식 초간장</h3>
-                <p><strong>재료</strong> 진간장 1큰술, 식초 1작은술, 물 1작은술</p>
-                <p><strong>만드는 법</strong> 작은 종지에 재료를 넣고 골고루 섞어요.</p>
+                <div>
+                  <span class="kicker kicker-dark">왕교자 오리지널</span>
+                  <h3>클래식 초간장</h3>
+                  <p><strong>재료</strong> 진간장 1큰술, 식초 1작은술, 물 1작은술</p>
+                  <p><strong>만드는 법</strong> 작은 종지에 재료를 넣고 골고루 섞어요.</p>
+                </div>
+                <img class="sauce-photo" src="images/04_original_wanggyoza.jpg" alt="초간장을 곁들인 군만두" loading="lazy" style="object-position: right top;" />
               </article>
               <article class="sauce-recipe" id="sauce-sesame">
-                <span class="kicker kicker-dark">김치 왕교자</span>
-                <h3>고소한 참깨 간장</h3>
-                <p><strong>재료</strong> 진간장 1큰술, 물 1작은술, 참기름 ½작은술, 통깨 ½작은술</p>
-                <p><strong>만드는 법</strong> 간장과 물에 참기름을 섞고, 통깨를 살짝 으깨 넣어요.</p>
+                <div>
+                  <span class="kicker kicker-dark">김치 왕교자</span>
+                  <h3>고소한 참깨 간장</h3>
+                  <p><strong>재료</strong> 진간장 1큰술, 물 1작은술, 참기름 ½작은술, 통깨 ½작은술</p>
+                  <p><strong>만드는 법</strong> 간장과 물에 참기름을 섞고, 통깨를 살짝 으깨 넣어요.</p>
+                </div>
+                <img class="sauce-photo" src="images/05_kimchi_wanggyoza.jpg" alt="소스 종지를 곁들인 김치 왕교자" loading="lazy" style="object-position: right center;" />
               </article>
               <article class="sauce-recipe" id="sauce-lemon">
-                <span class="kicker kicker-dark">새우 왕교자</span>
-                <h3>상큼한 레몬 간장</h3>
-                <p><strong>재료</strong> 진간장 1큰술, 레몬즙 1작은술, 물 1작은술</p>
-                <p><strong>만드는 법</strong> 간장과 물을 섞은 뒤 레몬즙을 넣고 저어요.</p>
+                <div>
+                  <span class="kicker kicker-dark">새우 왕교자</span>
+                  <h3>상큼한 레몬 간장</h3>
+                  <p><strong>재료</strong> 진간장 1큰술, 레몬즙 1작은술, 물 1작은술</p>
+                  <p><strong>만드는 법</strong> 간장과 물을 섞은 뒤 레몬즙을 넣고 저어요.</p>
+                </div>
+                <img class="sauce-photo" src="images/06_shrimp_wanggyoza.jpg" alt="소스와 함께 차린 새우 왕교자" loading="lazy" style="object-position: center top;" />
               </article>
             </div>
           </div>
@@ -2555,10 +2614,47 @@
 
       /* 6. Horizontal Filmstrip Controls */
       const filmTrack = document.getElementById('filmstrip-track');
+      const filmSection = document.getElementById('filmstrip');
+      const filmPanel = filmSection.querySelector('.filmstrip-panel');
+      const filmScrollQuery = window.matchMedia('(min-width: 768px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)');
+      const filmTopInset = 76;
+      let filmDistance = 0;
+      let filmScrollFrame = 0;
+
+      function syncFilmScroll() {
+        filmScrollFrame = 0;
+        if (!filmSection.classList.contains('has-scroll-gallery')) return;
+        const progress = filmTopInset - filmSection.getBoundingClientRect().top;
+        filmTrack.scrollLeft = Math.min(filmDistance, Math.max(0, progress));
+      }
+
+      function measureFilmScroll() {
+        filmDistance = Math.max(0, filmTrack.scrollWidth - filmTrack.clientWidth);
+        const fits = filmPanel.offsetHeight <= window.innerHeight - filmTopInset;
+        filmSection.classList.toggle('has-scroll-gallery', filmScrollQuery.matches && fits && filmDistance > 0);
+        filmSection.style.setProperty('--film-scroll-distance', `${filmDistance}px`);
+        filmSection.style.setProperty('--film-panel-height', `${filmPanel.offsetHeight}px`);
+        syncFilmScroll();
+      }
+
+      const filmResizeObserver = new ResizeObserver(measureFilmScroll);
+      filmResizeObserver.observe(filmPanel);
+      filmScrollQuery.addEventListener('change', measureFilmScroll);
+      window.addEventListener('resize', measureFilmScroll);
+      window.addEventListener('scroll', () => {
+        if (!filmScrollFrame) filmScrollFrame = requestAnimationFrame(syncFilmScroll);
+      }, { passive: true });
+
       function scrollFilmCards(direction) {
         const firstCard = filmTrack.firstElementChild;
         const cardGap = parseFloat(getComputedStyle(filmTrack).columnGap);
         const step = firstCard.getBoundingClientRect().width + cardGap;
+        if (filmSection.classList.contains('has-scroll-gallery')) {
+          const destination = Math.min(filmDistance, Math.max(0, filmTrack.scrollLeft + direction * step));
+          const sectionStart = window.scrollY + filmSection.getBoundingClientRect().top - filmTopInset;
+          window.scrollTo({ top: sectionStart + destination, behavior: 'smooth' });
+          return;
+        }
         filmTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
       }
 
